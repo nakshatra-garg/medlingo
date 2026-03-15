@@ -1,0 +1,35 @@
+graph TD
+    subgraph "User Interfaces"
+        A[Web App<br/>React + Tailwind]
+        B[WhatsApp Bot<br/>Twilio API]
+        C[Mobile PWA]
+    end
+
+    subgraph "API Layer"
+        D[FastAPI Gateway<br/>Rate Limiting + Auth]
+    end
+
+    subgraph "Processing Pipeline"
+        E[Report Parser<br/>PDF + Image OCR]
+        F[ASI-1: Entity Extraction<br/>Medical NER]
+        G[ASI-1: Clinical Assessment<br/>Significance Scoring]
+        H[ASI-1: Explanation Generator<br/>Patient-Friendly Text]
+        I[ASI-1: Translator<br/>Indian Languages]
+    end
+
+    subgraph "Data Layer"
+        J[(Medical Knowledge<br/>Reference Ranges)]
+        K[(Redis Cache<br/>Frequent Terms)]
+    end
+
+    A --> D
+    B --> D
+    C --> D
+    D --> E
+    E --> F
+    F --> G
+    G --> H
+    H --> I
+    G -.-> J
+    F -.-> K
+    I --> D
